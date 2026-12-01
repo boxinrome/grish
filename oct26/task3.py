@@ -1,3 +1,4 @@
+import numpy as np
 # Квадрат расстояния до кривой xy = 5 (y = 5/x)
 def dist_squared(x):
     y = 5.0 / x
@@ -5,8 +6,8 @@ def dist_squared(x):
 
 def powell_quadratic_interpolation(f, x1, x2, x3, tol=1e-6, max_iter=50):
     """
-    Собственный метод квадратичной аппроксимации Пауэлла (метод парабол).
-    По трем точкам строится парабола, вершина которой берется как новое приближение.
+    метод павлова.
+    По трем точкам строим парабола, вершина которой берется как новое приближение.
     """
     print(f"{'Шаг':<5} | {'x1':<9} | {'x2':<9} | {'x3':<9} | {'Вершина x_m':<12} | {'f(x_m)':<10}")
     print("-" * 65)
@@ -26,7 +27,7 @@ def powell_quadratic_interpolation(f, x1, x2, x3, tol=1e-6, max_iter=50):
         
         print(f"{it:<5d} | {x1:<9.4f} | {x2:<9.4f} | {x3:<9.4f} | {x_m:<12.6f} | {fm:<10.6f}")
         
-        # Проверка сходимости
+        # сходимость 
         if abs(x_m - x2) < tol:
             return x_m, fm, it
             
@@ -45,12 +46,10 @@ def powell_quadratic_interpolation(f, x1, x2, x3, tol=1e-6, max_iter=50):
             
     return x_m, f(x_m), max_iter
 
-# --- Запуск задания 3 ---
-print("=" * 65)
-print("ЗАДАНИЕ 3: Наименьшее расстояние от (5, 8) до xy = 5 методом Пауэлла")
+
 print("=" * 65)
 
-# Начальные 3 точки в окрестности минимума
+# 3 нач точки в окр минимума
 x1_init, x2_init, x3_init = 0.5, 0.7, 0.9
 x_best, f_best, iters3 = powell_quadratic_interpolation(dist_squared, x1_init, x2_init, x3_init)
 
@@ -58,7 +57,7 @@ y_best = 5.0 / x_best
 distance = np.sqrt(f_best)
 
 print("-" * 65)
-print(f"Ближайшая точка на кривой: x* = {x_best:.6f}, y* = {y_best:.6f}")
-print(f"Проверка условия xy = 5:   {x_best * y_best:.6f}")
-print(f"Минимальное расстояние d:  {distance:.6f}")
+print(f"ближайшая точка на кривой: x* = {x_best:.6f}, y* = {y_best:.6f}")
+print(f"проверка условия xy = 5:   {x_best * y_best:.6f}")
+print(f"минимальное расстояние d:  {distance:.6f}")
 print("=" * 65)

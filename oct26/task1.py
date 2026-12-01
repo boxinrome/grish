@@ -2,7 +2,7 @@ import numpy as np
 
 # Целевая функция
 def f1(x):
-    return 16.0 * x**3 + 3.0 * x**2 - 2.0 * x
+    return (5-x)**2 + (5/x-8)**2
 
 def golden_section_search(f, a, b, tol=1e-7, max_iter=100):
     """
@@ -44,22 +44,20 @@ def golden_section_search(f, a, b, tol=1e-7, max_iter=100):
     x_opt = 0.5 * (a + b)
     return x_opt, f(x_opt), max_iter
 
-# --- Запуск задания 1 ---
-print("=" * 62)
-print("ЗАДАНИЕ 1: Минимизация f(x) = 16x^3 + 3x^2 - 2x при x >= 0")
 print("=" * 62)
 
 # Так как x >= 0, берем отрезок [0, 1]
 x_num, f_num, iters = golden_section_search(f1, a=0.0, b=1.0, tol=1e-6)
 
-# Аналитическое решение: 48x^2 + 6x - 2 = 0 => x = (-3 + sqrt(105)) / 48
+# аналитическое решение: 48x^2 + 6x - 2 = 0 -> x = (-3 + sqrt(105)) / 48
 x_exact = (-3.0 + np.sqrt(105.0)) / 48.0
 f_exact = f1(x_exact)
 
 print("-" * 62)
-print(f"Численное решение (метод золотого сечения):")
+print(f"Численное решение :")
 print(f"  x* = {x_num:.7f},  f(x*) = {f_num:.7f}  (за {iters} итераций)")
 print(f"Аналитическое решение:")
 print(f"  x_точн = {x_exact:.7f},  f(x_точн) = {f_exact:.7f}")
-print(f"Абсолютная погрешность: |x* - x_точн| = {abs(x_num - x_exact):.2e}")
+print(f"Абсолютная погрешность:  = {abs(x_num - x_exact):.2e}")
 print("=" * 62 + "\n")
+print(f"y= {5/x_num}")
