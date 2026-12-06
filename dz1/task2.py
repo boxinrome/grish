@@ -17,7 +17,9 @@ def derivatives(x, state):
     
     dT_dx = z
     dz_dx = alpha * (T_clamped - T0) + sigma * (T_clamped**4 - T0**4)
+    dz_dx = alpha * (T_clamped - T0) + sigma * (T_clamped**4 - T0**4)
     return np.array([dT_dx, dz_dx])
+    # return np.array([z, alpha * (T - T0)])
 
 def solve_rk4(s_guess):
     """
